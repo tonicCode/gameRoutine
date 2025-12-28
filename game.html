@@ -30,6 +30,9 @@ border: 5px solid salmon;
 
 class graphique{
 
+
+
+
 constructor(){
 
  this.cnv=document.getElementById('cnv') ;
@@ -37,6 +40,7 @@ constructor(){
 
 
 
+// console.log('le dx dans autre class', animation.move.a1);
 
 this.bordure = {
 
@@ -67,7 +71,15 @@ posY:0
 
 draw() {
  console.log('class marche');
+ const animation=new Animation();
+//  animation.toAnimate();
+
  
+ 
+
+console.log('=======',this.pac.posX);
+
+
 
 this.ctx.fillStyle=this.bordure.color;
 this.ctx.fillRect(this.bordure.posX,this.bordure.posY,this.bordure.width,this.bordure.height);
@@ -87,16 +99,42 @@ this.ctx.fillRect(this.pac.posX,this.pac.posY,this.pac.width,this.pac.height);
 }
 
 
+
+
 class Animation{
 
+    constructor(){
+
+
+
+
+
+this.move ={
+
+dx: 0,
+dy: 0
+
+}
+    }
 
 
 
     toAnimate(){
+
+
+
+
 const gr=new graphique();
 
 
  gr.draw();
+
+// console.log('ù$$$$',gr.pac.posX);
+
+
+
+
+
 
  
 document.addEventListener('keydown' , (e) => {
@@ -104,6 +142,20 @@ document.addEventListener('keydown' , (e) => {
 if(e.key == "ArrowDown"){
 
 console.log("touche appuyer ",e);
+
+}else if(e.key == "ArrowUp"){
+
+
+}else if(e.key == "ArrowLeft"){
+
+
+}else if(e.key == "ArrowRight"){
+
+gr.pac.posX=this.move.dx++;
+
+    // this.graphique.pac.posX=10;
+        // console.log('dans la class mm',gr.pac.color);
+    //  console.log('dans la class mm',gr.pac.posX);
 
 }
 
@@ -119,6 +171,8 @@ console.log("touche appuyer ",e);
    
 
 }
+
+    
 }
 
 
