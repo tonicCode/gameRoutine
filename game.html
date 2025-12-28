@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body >
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+        }
+
+
+#cnv{
+background-color: black;
+border: 5px solid salmon;
+
+
+}
+
+
+
+    </style>
+    
+<canvas id="cnv" width="200" height="200"></canvas>
+
+<script>
+
+class graphique{
+
+constructor(){
+
+ this.cnv=document.getElementById('cnv') ;
+ this.ctx=this.cnv.getContext('2d');
+
+
+
+
+this.bordure = {
+
+    color:'white',
+    width:10,
+height:30,
+posX:0,
+posY:0
+
+}
+
+
+
+this.pac = {
+
+width:10,
+height:10,
+color:'yellow',
+posX:0,
+posY:0
+
+}
+
+
+
+}
+
+
+draw() {
+ console.log('class marche');
+ 
+
+this.ctx.fillStyle=this.bordure.color;
+this.ctx.fillRect(this.bordure.posX,this.bordure.posY,this.bordure.width,this.bordure.height);
+
+this.ctx.fillStyle=this.pac.color;
+this.ctx.fillRect(this.pac.posX,this.pac.posY,this.pac.width,this.pac.height);
+
+
+
+
+
+}
+
+
+
+
+}
+
+
+class Animation{
+
+
+
+
+    toAnimate(){
+const gr=new graphique();
+
+
+ gr.draw();
+
+ 
+document.addEventListener('keydown' , (e) => {
+
+if(e.key == "ArrowDown"){
+
+console.log("touche appuyer ",e);
+
+}
+
+
+
+
+});
+
+ 
+
+
+
+   
+
+}
+}
+
+
+const animation=new Animation();
+animation.toAnimate();
+
+
+
+
+
+
+
+</script>
+
+
+
+
+</body>
+</html>
